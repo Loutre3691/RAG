@@ -8,7 +8,13 @@
    - .md → par titres (#) ✅
    - .py → par fonctions/classes ✅
    - garder : chemin + 1er car. + dernier car. + text dans dict   ✅
-5. Indexer (BM25 ou TF-IDF)
+   - creation fichier json avec tous  ca ✅
+5. Indexer (BM25 ou TF-IDF):
+   - chrger fichier json ✅
+   - decouper text en liste de mots de chaque chunk mais aussi de la question dans le temrinal
+   - noter -> bm25 donne un socre 
+   - trir garder les k meillleurs
+   - renvoyer file_path + firts + last 
 6. Sauver l'index dans data/processed/
 7. Rechercher → top k
 --- plus tard ---
