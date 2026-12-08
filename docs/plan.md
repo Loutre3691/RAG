@@ -7,7 +7,7 @@
 4. Découper en chunks (max 2000 car.)
    - .md → par titres (#) ✅
    - .py → par fonctions/classes ✅
-   - garder : chemin + 1er car. + dernier car.
+   - garder : chemin + 1er car. + dernier car. + text dans dict   ✅
 5. Indexer (BM25 ou TF-IDF)
 6. Sauver l'index dans data/processed/
 7. Rechercher → top k
