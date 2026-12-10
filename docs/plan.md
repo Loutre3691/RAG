@@ -10,8 +10,8 @@
    - garder : chemin + 1er car. + dernier car. + text dans dict   ✅
    - creation fichier json avec tous  ca ✅
 5. Indexer (BM25 ou TF-IDF):
-   - chrger fichier json ✅
-   - decouper text en liste de mots de chaque chunk mais aussi de la question dans le temrinal
+   - charger fichier json ✅
+   - decouper texte en liste de mots de chaque chunk mais aussi de la question dans le terminal
    - noter -> bm25 donne un socre 
    - trir garder les k meillleurs
    - renvoyer file_path + firts + last 

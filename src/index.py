@@ -3,6 +3,17 @@ import json
 
 MAX_CHUNK_SIZE = 2000
 
+# Fonction qui permet de trier la liste des fichier du zip vllm ne garder que les fichiers
+# "f.is_files() et les .md et .py grace a f.suffix == ".md"
+def get_vllm_files() -> list:
+    files = []
+    folder = Path("data/raw/vllm-0.10.1")
+
+    for f in folder.rglob("*"): # .rglob("*") permet de regarder dans une adresse comme ls -R
+        if f.is_file() and (f.suffix == ".md" or f.suffix == ".py"):
+            files.append(f)
+    return files
+
 # Fonction qui permet de couper proprement les fichier .md en gerant titre et max_chunk_size
 def segmentation_index_md(file_path: Path) -> list:
     sections = []
@@ -69,7 +80,7 @@ def segmentation_index_py(file_path: Path) -> list:
 
     return chunks
 
-# fonciton permettant de creer le fichier json dans data/processed
+# fonction permettant de creer le fichier json dans data/processed
 def create_json(chunks: list) -> None:
     try:
         file = Path("data/processed/chunks.json")
@@ -81,13 +92,4 @@ def create_json(chunks: list) -> None:
         exit(1)
 
 
-# Fonction qui permet de trier la liste des fichier du zip vllm ne garder que les fichiers
-# "f.is_files() et les .md et .py grace a f.suffix == ".md"
-def get_vllm_files() -> list:
-    files = []
-    folder = Path("data/raw/vllm-0.10.1")
 
-    for f in folder.rglob("*"): # .rglob("*") permet de regarder dans une adresse comme ls -R
-        if f.is_file() and (f.suffix == ".md" or f.suffix == ".py"):
-            files.append(f)
-    return files

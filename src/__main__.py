@@ -13,5 +13,5 @@ if __name__ == "__main__":
 
         all_chunks += chunks
 
-    index.create_json(all_chunks)
-    retriever.bm25()
+    index.create_json(all_chunks)   
+    retriever.sort_chunks_data()
