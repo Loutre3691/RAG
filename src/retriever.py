@@ -1,25 +1,45 @@
 import json
 from pathlib import Path
 from .models import RagDataset, UnansweredQuestion, AnsweredQuestion
+import math
+
+
+# permet defaire l'IDF, compte le nombre de x ou apparait un seul mot dans tous les fichiers 
+# pour deduire les mots trop courant comme  "of", "the" ....
+def count_chunks_per_word(chunks_raw: list) -> dict:
+    idf_notes = {}
+    
+    for chunk in chunks_raw:
+        for c in set(chunk):
+            if c in idf_notes:
+                idf_notes[c] = idf_notes[c] + 1
+            else:
+                idf_notes[c] = 1
+
+    return idf_notes
 
 def BM25(chunks_raw: list, chunks_datasets_code: dict, chunks_datasets_docs: dict) -> None:
     fusion_datasets = chunks_datasets_code | chunks_datasets_docs
 
-    note_chunks = {}
+    idf_note = count_chunks_per_word(chunks_raw)
+
     for key, question in fusion_datasets.items():
-        for q in question:
+        coeff_dict = {}
+        notes_chunks = {}
+        for i in range(len(chunks_raw)):
             note = 0
-            for chunk in chunks_raw:
-                for c in chunk[:3]:
-                    if c == q:
-                        note += 1
 
-                note_chunks[c] = note
-            print(note_chunks) 
-            exit(0)
+            # permet de compter Combien de fois ce mot q apparaît-il dans cette liste chunk
+            for q in question:
+                if q in idf_note:
+                    coeff_dict[q] = math.log(len(chunks_raw) / idf_note[q]) # math.log permet de reduire les coefficients
+                    note += chunks_raw[i].count(q) * coeff_dict[q]
 
-            
+            notes_chunks[i] = note
+        sorted_notes_chunks = sorted(notes_chunks.items(), key=lambda pair: pair[1], reverse=True)
+        print(sorted_notes_chunks[:5])
 
+        
 def chunks_raw() -> list:
     try:
         json_file = Path("data/processed/chunks.json")
