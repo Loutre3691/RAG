@@ -11,7 +11,7 @@ if __name__ == "__main__":
         else:
             chunks = index.segmentation_index_py(f)
 
-        all_chunks += chunks
+        all_chunks.extend(chunks)
 
     index.create_json(all_chunks)   
     retriever.sort_chunks_data()

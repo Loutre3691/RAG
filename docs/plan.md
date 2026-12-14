@@ -11,9 +11,9 @@
    - creation fichier json avec tous  ca ✅
 5. Indexer (BM25 ou TF-IDF):
    - charger fichier json ✅
-   - decouper texte en liste de mots de chaque chunk mais aussi de la question dans le terminal
-   - noter -> bm25 donne un socre 
-   - trir garder les k meillleurs
+   - decouper texte en liste de mots de chaque chunk mais aussi de la question dans le terminal ✅
+   - noter -> bm25 donne un score  ✅
+   - trir garder les k meillleurs --k
    - renvoyer file_path + firts + last 
 6. Sauver l'index dans data/processed/
 7. Rechercher → top k
