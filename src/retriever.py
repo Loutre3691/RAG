@@ -3,6 +3,7 @@ from pathlib import Path
 from .models import RagDataset, UnansweredQuestion, AnsweredQuestion
 import math
 import re
+import fire
 
 K1 = 1.5 # reglage de la saturation (petit = les repetitions comptent peu, grand = elles comptent plus)
 
@@ -59,9 +60,10 @@ def BM25(chunks_raw: list, chunks_datasets_code: dict, chunks_datasets_docs: dic
         # plus la note est élevée, plus le chunk est pertinent pour répondre à la question
         sorted_notes_chunks = sorted(notes_chunks.items(), key=lambda pair: pair[1], reverse=True)
 
-        test, test2 = sorted_notes_chunks[0]
-        print(f"question = {question} \n -> bests chunks: {chunks_raw[test]}")
-        print()
+        
+        # test, test2 = sorted_notes_chunks[0]
+        # print(f"question = {question} \n -> bests chunks: {chunks_raw[test]}")
+        # print()
 
 # Creation d'une liste de chunks de mots present dans la partie "text"
 def chunks_raw() -> list:

@@ -1,7 +1,17 @@
 from pathlib import Path
 from src import index, retriever
+import fire
+
+
+__all__: [
+            "index",
+            "search",
+            "answer",
+            "evaluate"
+    ]
 
 if __name__ == "__main__":
+    fire.Fire()
     files = index.get_vllm_files()
     all_chunks = []
     
