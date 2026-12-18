@@ -1,8 +1,6 @@
 from pathlib import Path
 import json
 
-MAX_CHUNK_SIZE = 2000
-
 # Fonction qui permet de trier la liste des fichier du zip vllm ne garder que les fichiers
 # "f.is_files() et les .md et .py grace a f.suffix == ".md"
 def get_vllm_files() -> list:
@@ -15,7 +13,7 @@ def get_vllm_files() -> list:
     return files
 
 # Fonction qui permet de couper proprement les fichier .md en gerant titre et max_chunk_size
-def segmentation_index_md(file_path: Path) -> list:
+def segmentation_index_md(file_path: Path, max_chunk_size: int) -> list:
     sections = []
     pieces = []
     chunks = []
@@ -31,10 +29,10 @@ def segmentation_index_md(file_path: Path) -> list:
             chunk += line + "\n"
     sections.append(chunk)
 
-    # deuxieme boucle pour couper a MAX_CHUNK_SIZE
+    # deuxieme boucle pour couper a max_chunk_size
     for section in sections:
-        for i in range(0, len(section), MAX_CHUNK_SIZE):
-            pieces.append(section[i : i + MAX_CHUNK_SIZE])
+        for i in range(0, len(section), max_chunk_size):
+            pieces.append(section[i : i + max_chunk_size])
 
     position = 0
     for piece in pieces:
@@ -49,7 +47,7 @@ def segmentation_index_md(file_path: Path) -> list:
     return chunks
 
 # Fonction qui permet de couper proprement les fichier .py
-def segmentation_index_py(file_path: Path) -> list:
+def segmentation_index_py(file_path: Path, max_chunk_size: int) -> list:
     sections = []
     pieces = []
     chunks = []
@@ -65,8 +63,8 @@ def segmentation_index_py(file_path: Path) -> list:
     sections.append(chunk)
 
     for section in sections:
-        for i in range(0, len(section), MAX_CHUNK_SIZE):
-            pieces.append(section[i : i + MAX_CHUNK_SIZE])
+        for i in range(0, len(section), max_chunk_size):
+            pieces.append(section[i : i + max_chunk_size])
 
     position = 0
     for piece in pieces:
